@@ -1067,6 +1067,15 @@ html.is-mobile body { overflow: visible !important; height: auto !important; }
 #education .pg-head { max-width: none; }
 #education .pg-title { white-space: nowrap; font-size: clamp(1.5rem, 2.6vw, 2.6rem); }
 .is-mobile #education .pg-title { white-space: normal; font-size: 1.9rem; }
+/* NASA video page: podcast link under the video */
+.pg-podcast { font-size: 1.05rem; color: var(--text-dim); text-align: center; margin: 0; }
+.pg-podcast a {
+  text-decoration: underline 1px;
+  text-decoration-color: color-mix(in srgb, currentColor 50%, transparent);
+  text-underline-offset: 0.2em;
+  transition: text-decoration-color 0.25s ease, filter 0.25s ease;
+}
+.pg-podcast a:hover { opacity: 1; text-decoration-color: currentColor; filter: brightness(1.15); }
 
 /* Desktop hero: the down arrow never falls below the bottom of the screen on short windows.
    Its gap under the caption shrinks so it stays ~3rem above the hero's bottom edge. */
@@ -1307,7 +1316,8 @@ html:not(.is-mobile) #citizen-science .pg-split { align-items: stretch; }
 html:not(.is-mobile) #citizen-science .pg-left { justify-content: space-between; margin-top: -1vh; padding-bottom: calc(2.1rem - 1.1vh); }
 
 /* Work with Robert: everything sits 5px closer to the top */
-html:not(.is-mobile) #contact .wwr-content { transform: translateY(-5px); }
+html:not(.is-mobile) #contact .wwr-content { transform: translateY(35px); }
+html:not(.is-mobile) #contact.in-view .wwr-content { transform: translateY(-5px); }
 
 /* 8vb toggle beside the Solar Sequencer title: melody an octave down */
 .seq-octave {

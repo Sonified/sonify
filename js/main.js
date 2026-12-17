@@ -218,9 +218,25 @@ import { initVisuals, onVisualsPause, onVisualsResume, onVisualsThrottle } from 
   updateActiveDotFromScroll();
 
   // ===== Intersection Observer =====
+  // A section counts as in view once it fills 40% of the screen, or 40% of itself when it is
+  // shorter than the screen. A plain 0.4 threshold is a share of the section's own height, so a
+  // section taller than the screen (Work with Robert) only crossed it at the very end of the snap,
+  // or never, on short windows.
+  const SECTION_IN_VIEW = 0.4;
+  const sectionThresholds = Array.from({ length: 21 }, (_, i) => i / 20);
+  const sectionIsInView = (entry) => {
+    if (!entry.isIntersecting) return false;
+    const viewH = entry.rootBounds ? entry.rootBounds.height : window.innerHeight;
+    return entry.intersectionRect.height >= SECTION_IN_VIEW * Math.min(entry.boundingClientRect.height, viewH);
+  };
+
   const observer = new IntersectionObserver((entries) => {
     entries.forEach(entry => {
-      if (entry.isIntersecting) {
+      // Several thresholds fire per scroll now: act only when the in-view state changes.
+      const nowInView = sectionIsInView(entry);
+      const wasInView = entry.target.classList.contains('in-view');
+      if (nowInView === wasInView) return;
+      if (nowInView) {
         entry.target.classList.add('in-view');
 
         const idx = allSections.indexOf(entry.target);
@@ -271,7 +287,7 @@ import { initVisuals, onVisualsPause, onVisualsResume, onVisualsThrottle } from 
 
       }
     });
-  }, { threshold: 0.4 });
+  }, { threshold: sectionThresholds });
 
   allSections.forEach(s => observer.observe(s));
 
