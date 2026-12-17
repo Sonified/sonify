@@ -1067,7 +1067,7 @@ html.is-mobile body { overflow: visible !important; height: auto !important; }
 #education .pg-head { max-width: none; }
 #education .pg-title { white-space: nowrap; font-size: clamp(1.5rem, 2.6vw, 2.6rem); }
 .is-mobile #education .pg-title { white-space: normal; font-size: 1.9rem; }
-/* NASA video page: podcast link under the video */
+/* Emoji + underlined link line under a page's media (NASA podcast, spaceweather.now.audio) */
 .pg-podcast { font-size: 1.05rem; color: var(--text-dim); text-align: center; margin: 0; }
 .pg-podcast a {
   text-decoration: underline 1px;
